@@ -76,11 +76,14 @@ export const educationData = {
 };
 
 // ==========================================
-// PROPOSED EDUCATIONAL PROGRAMS
-// Verify actual offerings before publication
+// EDUCATIONAL PROGRAMS
 // ==========================================
 
 export const educationPrograms: EducationProgram[] = [
+  // ========================================
+  // NAZRA QURAN
+  // ========================================
+
   {
     id: "nazra-quran",
 
@@ -112,6 +115,10 @@ export const educationPrograms: EducationProgram[] = [
 
     displayOrder: 1,
   },
+
+  // ========================================
+  // HIFZ-E-QURAN
+  // ========================================
 
   {
     id: "hifz-e-quran",
@@ -145,6 +152,41 @@ export const educationPrograms: EducationProgram[] = [
     displayOrder: 2,
   },
 
+  // ========================================
+  // DAR S-E-NIZAMI
+  // ========================================
+
+  {
+    id: "dars-e-nizami",
+
+    title: "Dars-e-Nizami (Alim, Alima, Fazil & Fazila)",
+
+    urduTitle: "درس نظامی (عالم، عالمہ، فاضل و فاضلہ)",
+
+    category: "Islamic Education",
+
+    description:
+      "A traditional Islamic educational program focused on religious scholarship and advanced Islamic studies for students pursuing Alim, Alima, Fazil and Fazila education.",
+
+    duration: "",
+
+    eligibility: "",
+
+    icon: "GraduationCap",
+
+    subjects: [],
+
+    admissionOpen: false,
+
+    isActive: true,
+
+    displayOrder: 3,
+  },
+
+  // ========================================
+  // TAJWEED
+  // ========================================
+
   {
     id: "tajweed",
 
@@ -174,8 +216,12 @@ export const educationPrograms: EducationProgram[] = [
 
     isActive: true,
 
-    displayOrder: 3,
+    displayOrder: 4,
   },
+
+  // ========================================
+  // DINI TALEEM
+  // ========================================
 
   {
     id: "dini-taleem",
@@ -206,8 +252,12 @@ export const educationPrograms: EducationProgram[] = [
 
     isActive: true,
 
-    displayOrder: 4,
+    displayOrder: 5,
   },
+
+  // ========================================
+  // URDU LANGUAGE
+  // ========================================
 
   {
     id: "urdu-language",
@@ -238,8 +288,12 @@ export const educationPrograms: EducationProgram[] = [
 
     isActive: true,
 
-    displayOrder: 5,
+    displayOrder: 6,
   },
+
+  // ========================================
+  // ARABIC LANGUAGE
+  // ========================================
 
   {
     id: "arabic-language",
@@ -270,8 +324,12 @@ export const educationPrograms: EducationProgram[] = [
 
     isActive: true,
 
-    displayOrder: 6,
+    displayOrder: 7,
   },
+
+  // ========================================
+  // MODERN EDUCATION
+  // ========================================
 
   {
     id: "modern-education",
@@ -300,6 +358,6 @@ export const educationPrograms: EducationProgram[] = [
 
     isActive: true,
 
-    displayOrder: 7,
+    displayOrder: 8,
   },
 ];

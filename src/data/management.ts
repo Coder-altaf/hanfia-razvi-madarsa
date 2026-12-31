@@ -8,6 +8,9 @@ export interface ManagementMember {
   urduName?: string;
   designation: string;
   description: string;
+  image?: string;
+  isDemoImage?: boolean;
+  phone?: string;
   icon: string;
   isActive: boolean;
   displayOrder: number;
@@ -93,80 +96,181 @@ export const managementData = {
 };
 
 // ==========================================
-// COMMITTEE MEMBERS
-// Proposed roles — verify before publication
+// MANAGEMENT COMMITTEE MEMBERS
 // ==========================================
 
 export const managementMembers: ManagementMember[] = [
+  // ========================================
+  // CHAIRMAN
+  // ========================================
+
   {
-    id: "president",
-    name: "",
-    urduName: "",
-    designation: "President",
+    id: "chairman",
+
+    name: "Haji Amanullah Rizwi",
+
+    urduName: "حاجی امان اللہ رضوی",
+
+    designation: "Chairman",
+
+    image: "/images/management/haji-amanullah-rizwi.webp",
+
+    isDemoImage: true,
+
+    phone: "+91 79033 30877",
+
     description:
-      "Provides overall institutional leadership and guidance.",
+      "Provides overall institutional leadership, strategic direction and guidance for the development of the madarsa.",
+
     icon: "Landmark",
+
     isActive: true,
+
     displayOrder: 1,
   },
 
+  // ========================================
+  // PRESIDENT
+  // ========================================
+
   {
-    id: "vice-president",
-    name: "",
-    urduName: "",
-    designation: "Vice President",
+    id: "president",
+
+    name: "Mujibur Rahman Chishti",
+
+    urduName: "مجیب الرحمن چشتی",
+
+    designation: "President (Sadar)",
+
+    image: "/images/management/mujibur-rahman-chishti.webp",
+
+    isDemoImage: true,
+
+    phone: "+91 87099 07554",
+
     description:
-      "Supports institutional leadership and committee coordination.",
+      "Oversees institutional activities, committee decisions and the educational development of the madarsa.",
+
     icon: "ShieldCheck",
+
     isActive: true,
+
     displayOrder: 2,
   },
 
+  // ========================================
+  // SECRETARY
+  // ========================================
+
   {
     id: "secretary",
-    name: "",
-    urduName: "",
+
+    name: "Haji Munazir Iqbal Rizwi",
+
+    urduName: "حاجی مناظر اقبال رضوی",
+
     designation: "Secretary",
+
+    image: "/images/management/haji-munazir-iqbal-rizwi.webp",
+
+    isDemoImage: true,
+
+    phone: "+91 79090 48378",
+
     description:
-      "Supports administrative management and official correspondence.",
+      "Coordinates administrative activities, official correspondence and committee operations.",
+
     icon: "ClipboardList",
+
     isActive: true,
+
     displayOrder: 3,
   },
 
+  // ========================================
+  // TREASURER
+  // ========================================
+
   {
     id: "treasurer",
-    name: "",
-    urduName: "",
-    designation: "Treasurer",
+
+    name: "MD Maksud Ansari",
+
+    urduName: "محمد مقصود انصاری",
+
+    designation: "Treasurer (Khazanchi)",
+
+    image: "/images/management/md-maksud-ansari.webp",
+
+    isDemoImage: true,
+
+    phone: "+91 90319 09845",
+
     description:
-      "Supports financial oversight and responsible fund management.",
+      "Supports financial management, maintenance of financial records and responsible utilization of institutional funds.",
+
     icon: "Wallet",
+
     isActive: true,
+
     displayOrder: 4,
   },
 
+  // ========================================
+  // VICE PRESIDENT
+  // ========================================
+
   {
-    id: "joint-secretary",
-    name: "",
-    urduName: "",
-    designation: "Joint Secretary",
+    id: "vice-president",
+
+    name: "Barkat Ansari",
+
+    urduName: "برکت انصاری",
+
+    designation: "Vice President (Vice Sadar)",
+
+    image: "/images/management/barkat-ansari.webp",
+
+    isDemoImage: true,
+
+    phone: "+91 86038 49598",
+
     description:
-      "Assists administrative activities and committee coordination.",
-    icon: "FileText",
+      "Assists the president in institutional leadership, committee coordination and developmental activities.",
+
+    icon: "Users",
+
     isActive: true,
+
     displayOrder: 5,
   },
 
+  // ========================================
+  // VICE SECRETARY
+  // ========================================
+
   {
-    id: "committee-member",
-    name: "",
-    urduName: "",
-    designation: "Committee Member",
+    id: "vice-secretary",
+
+    name: "MD Zainul Abedin Ansari",
+
+    urduName: "محمد زین العابدین انصاری",
+
+    designation: "Vice Secretary",
+
+    image: "/images/management/md-zainul-abedin-ansari.webp",
+
+    isDemoImage: true,
+
+    phone: "+91 96319 15053",
+
     description:
-      "Supports institutional development and committee activities.",
-    icon: "Users",
+      "Assists the secretary in administrative responsibilities, documentation and committee activities.",
+
+    icon: "FileText",
+
     isActive: true,
+
     displayOrder: 6,
   },
 ];

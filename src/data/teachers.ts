@@ -17,6 +17,9 @@ export interface TeacherStaff {
   specialization: string;
   experience: number | null;
   description: string;
+  image?: string;
+  isDemoImage?: boolean;
+  phone?: string;
   icon: string;
   isActive: boolean;
   displayOrder: number;
@@ -38,7 +41,7 @@ export const teachersPageData = {
     title: "Our Educators & Staff",
 
     description:
-      "Explore the teaching and administrative roles at MAKTAB HANFIA RAZWIA.",
+      "Meet the dedicated educators and academic leadership of MAKTAB HANFIA RAZWIA.",
 
     searchPlaceholder:
       "Search by name, designation or subject...",
@@ -46,141 +49,173 @@ export const teachersPageData = {
 };
 
 // ==========================================
-// SAMPLE STAFF ROLES
-// Replace with verified staff information
+// TEACHERS & STAFF
 // ==========================================
 
 export const teachersStaff: TeacherStaff[] = [
+  // ========================================
+  // PRINCIPAL
+  // ========================================
+
   {
     id: "principal",
-    name: "",
-    urduName: "",
+
+    name: "MD Ishtiaque Alam Markazi",
+
+    urduName: "محمد اشتیاق عالم مرکزی",
+
     designation: "Principal",
+
     department: "Administration",
+
     staffType: "teaching",
-    qualification: "",
-    specialization: "Educational Leadership",
+
+    qualification:
+      "Hafiz & Qari, Maulana (Alim & Fazil)\nB.Ed., STET, CTET, JTET",
+
+    specialization:
+      "Islamic Studies & Educational Leadership",
+
     experience: null,
+
+    image: "/images/teachers/md-ishtiaque-alam-markazi.webp",
+
+    isDemoImage: true,
+
+    phone: "",
+
     description:
-      "Academic leadership and institutional guidance.",
+      "Provides academic leadership and supports the educational development of the institution.",
+
     icon: "Landmark",
+
     isActive: true,
+
     displayOrder: 1,
   },
 
+  // ========================================
+  // VICE PRINCIPAL
+  // ========================================
+
   {
-    id: "quran-teacher",
-    name: "",
-    urduName: "",
-    designation: "Quran Teacher",
-    department: "Islamic Education",
+    id: "vice-principal",
+
+    name: "MD Hasanul Huda Markazi",
+
+    urduName: "محمد حسن الہدیٰ مرکزی",
+
+    designation: "Vice Principal",
+
+    department: "Administration",
+
     staffType: "teaching",
-    qualification: "",
-    specialization: "Quran & Tajweed",
+
+    qualification:
+      "Qari, Maulana (Alim & Fazil)\nMufti (Takhassus Fil Hadis)",
+
+    specialization:
+      "Islamic Studies & Hadith",
+
     experience: null,
+
+    image: "/images/teachers/md-hasanul-huda-markazi.webp",
+
+    isDemoImage: true,
+
+    phone: "",
+
     description:
-      "Quranic learning and correct recitation.",
-    icon: "BookOpen",
+      "Supports academic leadership, educational coordination and student learning.",
+
+    icon: "GraduationCap",
+
     isActive: true,
+
     displayOrder: 2,
   },
 
+  // ========================================
+  // TEACHER - AFIFA SHABAHAT
+  // ========================================
+
   {
-    id: "hifz-teacher",
-    name: "",
-    urduName: "",
-    designation: "Hifz Teacher",
-    department: "Islamic Education",
+    id: "afifa-shabahat",
+
+    name: "Afifa Shabahat",
+
+    urduName: "عفیفہ شباہت",
+
+    designation: "Teacher",
+
+    department: "Academics",
+
     staffType: "teaching",
-    qualification: "",
-    specialization: "Hifz-e-Quran",
+
+    qualification:
+      "Qariya, Alima & Fazila\nGraduation (English Honours)",
+
+    specialization:
+      "Islamic Studies & English",
+
     experience: null,
+
+    image: "/images/teachers/afifa-shabahat.webp",
+
+    isDemoImage: true,
+
+    phone: "",
+
     description:
-      "Supporting Quran memorization and revision.",
-    icon: "BookMarked",
+      "Dedicated to student education, academic learning and character development.",
+
+    icon: "BookOpen",
+
     isActive: true,
+
     displayOrder: 3,
   },
 
+  // ========================================
+  // TEACHER - ANISA FATIMA SHAMSHI
+  // ========================================
+
   {
-    id: "arabic-teacher",
-    name: "",
-    urduName: "",
-    designation: "Arabic Teacher",
-    department: "Islamic Education",
+    id: "anisa-fatima-shamshi",
+
+    name: "Anisa Fatima Shamshi",
+
+    urduName: "انیسہ فاطمہ شمسی",
+
+    designation: "Teacher",
+
+    department: "Academics",
+
     staffType: "teaching",
-    qualification: "",
-    specialization: "Arabic Language",
+
+    qualification:
+      "Qariya, Alima & Fazila\nGraduation (Urdu Honours)",
+
+    specialization:
+      "Islamic Studies & Urdu",
+
     experience: null,
+
+    image: "/images/teachers/anisa-fatima-shamshi.webp",
+
+    isDemoImage: true,
+
+    phone: "",
+
     description:
-      "Arabic language learning and understanding.",
-    icon: "Languages",
+      "Dedicated to educational learning, language development and student guidance.",
+
+    icon: "BookText",
+
     isActive: true,
+
     displayOrder: 4,
   },
-
-  {
-    id: "urdu-teacher",
-    name: "",
-    urduName: "",
-    designation: "Urdu Teacher",
-    department: "Academics",
-    staffType: "teaching",
-    qualification: "",
-    specialization: "Urdu Language",
-    experience: null,
-    description:
-      "Urdu reading, writing and language development.",
-    icon: "BookText",
-    isActive: true,
-    displayOrder: 5,
-  },
-
-  {
-    id: "academic-teacher",
-    name: "",
-    designation: "Academic Teacher",
-    department: "Academics",
-    staffType: "teaching",
-    qualification: "",
-    specialization: "General Education",
-    experience: null,
-    description:
-      "Supporting academic learning and development.",
-    icon: "GraduationCap",
-    isActive: true,
-    displayOrder: 6,
-  },
-
-  {
-    id: "office-staff",
-    name: "",
-    designation: "Office Staff",
-    department: "Administration",
-    staffType: "non-teaching",
-    qualification: "",
-    specialization: "Office Administration",
-    experience: null,
-    description:
-      "Administrative support and institutional records.",
-    icon: "ClipboardList",
-    isActive: true,
-    displayOrder: 7,
-  },
-
-  {
-    id: "support-staff",
-    name: "",
-    designation: "Support Staff",
-    department: "Support Staff",
-    staffType: "non-teaching",
-    qualification: "",
-    specialization: "Campus Support",
-    experience: null,
-    description:
-      "Supporting daily campus operations.",
-    icon: "HandHeart",
-    isActive: true,
-    displayOrder: 8,
-  },
 ];
+
+export default teachersStaff;

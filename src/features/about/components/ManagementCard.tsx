@@ -1,3 +1,9 @@
+"use client";
+
+import { useState } from "react";
+
+import Image from "next/image";
+
 import {
   Landmark,
   ShieldCheck,
@@ -5,12 +11,11 @@ import {
   Wallet,
   FileText,
   Users,
+  Phone,
   type LucideIcon,
 } from "lucide-react";
 
-import type {
-  ManagementMember,
-} from "@/data/management";
+import type { ManagementMember } from "@/data/management";
 
 // ==========================================
 // CARD PROPS
@@ -37,130 +42,223 @@ const memberIcons: Record<string, LucideIcon> = {
 // MANAGEMENT CARD
 // ==========================================
 
-export default function ManagementCard({
-  member,
-}: ManagementCardProps) {
+export default function ManagementCard({ member }: ManagementCardProps) {
+  const Icon = memberIcons[member.icon] ?? Users;
 
-  const Icon =
-    memberIcons[member.icon] ?? Users;
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+
+  const image = member.image?.trim() || "";
+
+  const phone = member.phone?.trim() || "";
+
+  const phoneNumber = phone.replace(/[^\d+]/g, "");
+
+  const showImage = Boolean(image) && failedImage !== image;
 
   return (
-    <article className="
+    <article
+      className="
       group flex h-full min-w-0
       flex-col overflow-hidden
       rounded-xl border border-border
       bg-surface
       transition-all duration-300
       hover:border-secondary/50
-      hover:shadow-sm
-    ">
+      hover:shadow-md
+    "
+    >
+      {/* ==================================
+          TOP BORDER
+      ================================== */}
 
-      {/* Top Border */}
-
-      <div className="
+      <div
+        className="
         h-[3px] shrink-0 bg-primary
         transition-colors
         group-hover:bg-secondary
-      " />
+      "
+      />
 
-      <div className="
+      {/* ==================================
+          CARD BODY
+      ================================== */}
+
+      <div
+        className="
         flex min-w-0 flex-1
         flex-col items-center
-        p-3 text-center
-        sm:p-4
-      ">
+        p-4 text-center
+        sm:p-5
+      "
+      >
+        {/* ==================================
+            PROFILE PHOTO
+        ================================== */}
 
-        {/* Designation Icon — No Photo */}
-
-        <div className="
-          mb-2.5 flex size-10
-          shrink-0 items-center
-          justify-center rounded-lg
-          bg-primary/10 text-primary
-          transition-colors
-          group-hover:bg-primary
-          group-hover:text-white
-          sm:size-11
-        ">
-
-          <Icon
-            size={22}
-            strokeWidth={1.7}
-          />
-
+        <div
+          className="
+          relative mb-3 size-24
+          shrink-0 overflow-hidden
+          rounded-full border-2
+          border-secondary/60
+          bg-primary/5 p-1
+          sm:size-28 lg:size-32
+        "
+        >
+          <div
+            className="
+            relative flex h-full w-full
+            items-center justify-center
+            overflow-hidden rounded-full
+            bg-primary/10
+          "
+          >
+            {showImage ? (
+              <Image
+                src={image}
+                alt={
+                  member.isDemoImage
+                    ? "Illustrated profile avatar"
+                    : member.name || member.designation
+                }
+                fill
+                unoptimized
+                sizes="128px"
+                className="
+                  object-cover object-center
+                  transition-transform
+                  duration-300
+                  group-hover:scale-105
+                "
+                onError={() => setFailedImage(image)}
+              />
+            ) : (
+              <Icon size={36} strokeWidth={1.7} className="text-primary" />
+            )}
+          </div>
         </div>
 
-        {/* Name / Designation */}
+        {/* Demo Image Label */}
 
-        <h3 className="
+        {showImage && member.isDemoImage && (
+          <p className="mb-2 text-[10px] text-gray-500">Illustrated profile</p>
+        )}
+
+        {/* ==================================
+            ENGLISH NAME
+        ================================== */}
+
+        <h3
+          className="
           w-full break-words
-          font-serif text-sm
-          font-bold leading-5
-          text-primary
-          sm:text-base
-        ">
-
+          font-serif text-base
+          font-bold leading-snug
+          text-primary sm:text-lg
+        "
+        >
           {member.name || member.designation}
-
         </h3>
 
-        {/* Urdu Name */}
+        {/* ==================================
+            URDU NAME
+        ================================== */}
 
         {member.urduName && (
-
           <p
             lang="ur"
             dir="rtl"
             className="
-              mt-1 w-full break-words
-              text-base leading-relaxed
-              text-primary
-              sm:text-lg
+              mt-1.5 w-full break-words
+              text-lg leading-relaxed
+              font-medium text-primary
+              sm:text-xl
             "
           >
-
             {member.urduName}
-
           </p>
-
         )}
 
-        {/* Designation */}
+        {/* ==================================
+            DESIGNATION
+        ================================== */}
 
-        {member.name && (
+        <div
+          className="
+          mt-3 inline-flex max-w-full
+          items-center justify-center
+          gap-1.5 rounded-full
+          border border-secondary/20
+          bg-secondary/10
+          px-3 py-1.5
+          text-xs font-semibold
+          text-primary
+        "
+        >
+          <Icon size={13} className="shrink-0" />
 
-          <p className="
-            mt-1.5 break-words
-            text-xs font-semibold
-            leading-5 text-secondary
-            sm:text-sm
-          ">
-
-            {member.designation}
-
-          </p>
-
-        )}
+          <span className="min-w-0 break-words">{member.designation}</span>
+        </div>
 
         {/* Divider */}
 
-        <div className="my-2.5 h-px w-8 bg-secondary/50" />
+        <div
+          className="
+          my-3 h-px w-10
+          shrink-0 bg-secondary/50
+        "
+        />
 
-        {/* Description */}
+        {/* ==================================
+            DESCRIPTION
+        ================================== */}
 
-        <p className="
-          w-full break-words
-          text-xs leading-5
-          text-gray-600
-          sm:leading-6
-        ">
-
+        <p
+          className="
+          w-full flex-1 break-words
+          text-xs leading-6
+          text-gray-600 sm:text-sm
+        "
+        >
           {member.description}
-
         </p>
 
-      </div>
+        {/* ==================================
+            PHONE NUMBER
+        ================================== */}
 
+        {phoneNumber && (
+          <div
+            className="
+            mt-4 w-full
+            border-t border-border pt-3
+          "
+          >
+            <a
+              href={`tel:${phoneNumber}`}
+              aria-label={`Call ${member.name}`}
+              className="
+                flex min-h-10 w-full
+                items-center justify-center
+                gap-2 rounded-lg
+                border border-primary/15
+                bg-primary/5
+                px-3 py-2
+                text-xs font-semibold
+                text-primary
+                transition-colors
+                hover:border-primary
+                hover:bg-primary
+                hover:text-white
+                sm:text-sm
+              "
+            >
+              <Phone size={15} className="shrink-0" />
+
+              <span className="break-all">{phone}</span>
+            </a>
+          </div>
+        )}
+      </div>
     </article>
   );
 }

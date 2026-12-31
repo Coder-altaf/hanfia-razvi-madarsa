@@ -38,21 +38,28 @@ export const examSessions = [
 ];
 
 // ==========================================
-// EXAMINATION TYPES
+// EXAMINATION TERMS
 // ==========================================
 
 export const examTypes = [
   {
-    id: "annual",
-    label: "Annual Examination",
+    id: "term-1",
+    label: "Term 1 Examination",
   },
+
   {
     id: "half-yearly",
-    label: "Half Yearly Examination",
+    label: "Term 2 - Half Yearly Examination",
   },
+
   {
-    id: "monthly",
-    label: "Monthly Examination",
+    id: "term-3",
+    label: "Term 3 Examination",
+  },
+
+  {
+    id: "annual",
+    label: "Term 4 - Final Examination",
   },
 ];
 
@@ -64,28 +71,35 @@ export const examQuickLinks = [
   {
     id: "schedule",
     title: "Exam Schedule",
-    description: "View subject-wise examination dates.",
+    description:
+      "View term-wise and subject-wise examination dates.",
     href: "/examinations/schedule",
     icon: "CalendarDays",
   },
+
   {
     id: "admit-card",
     title: "Download Admit Card",
-    description: "Search and print examination admit card.",
+    description:
+      "Search and print examination admit card.",
     href: "/examinations/admit-card",
     icon: "IdCard",
   },
+
   {
     id: "results",
     title: "Examination Results",
-    description: "View results and subject-wise marksheet.",
+    description:
+      "View term-wise results and subject-wise marksheet.",
     href: "/results",
     icon: "ClipboardList",
   },
+
   {
     id: "guidelines",
     title: "Exam Guidelines",
-    description: "Read important examination instructions.",
+    description:
+      "Read important examination instructions.",
     href: "/examinations/guidelines",
     icon: "BookOpen",
   },
@@ -93,6 +107,7 @@ export const examQuickLinks = [
 
 // ==========================================
 // SAMPLE EXAM SCHEDULE
+// TERM 4 - FINAL EXAMINATION
 // ==========================================
 
 export const examSchedule: ExamScheduleItem[] = [
@@ -105,6 +120,7 @@ export const examSchedule: ExamScheduleItem[] = [
     time: "10:00 AM - 12:00 PM",
     duration: "2 Hours",
   },
+
   {
     id: "exam-002",
     examinationId: "annual",
@@ -114,6 +130,7 @@ export const examSchedule: ExamScheduleItem[] = [
     time: "10:00 AM - 12:00 PM",
     duration: "2 Hours",
   },
+
   {
     id: "exam-003",
     examinationId: "annual",
@@ -123,6 +140,7 @@ export const examSchedule: ExamScheduleItem[] = [
     time: "10:00 AM - 12:00 PM",
     duration: "2 Hours",
   },
+
   {
     id: "exam-004",
     examinationId: "annual",
@@ -132,6 +150,7 @@ export const examSchedule: ExamScheduleItem[] = [
     time: "10:00 AM - 12:00 PM",
     duration: "2 Hours",
   },
+
   {
     id: "exam-005",
     examinationId: "annual",
@@ -150,15 +169,25 @@ export const examSchedule: ExamScheduleItem[] = [
 export const admitCards: AdmitCard[] = [
   {
     id: "admit-001",
+
     studentName: "Sample Student",
+
     guardianName: "Sample Guardian",
+
     rollNumber: "DEMO-001",
+
     registrationNumber: "DEMO-REG-001",
+
     className: "Nazra Quran - Demo",
+
     academicSession: "2026-27",
+
     examinationId: "annual",
-    examination: "Annual Examination",
+
+    examination: "Term 4 - Final Examination",
+
     center: "MAKTAB HANFIA RAZWIA",
+
     isDemo: true,
   },
 ];
@@ -169,12 +198,22 @@ export const admitCards: AdmitCard[] = [
 
 export const examGuidelines = [
   "Carry your valid examination admit card.",
+
   "Follow the examination reporting time.",
+
   "Wear the prescribed institutional uniform.",
+
   "Bring the necessary stationery.",
+
   "Maintain discipline inside the examination hall.",
+
   "Mobile phones and unauthorized electronic devices are not permitted.",
+
   "Follow all instructions issued by the examination invigilator.",
+
   "Verify the official examination schedule before attending.",
+
+  "Select the correct examination term when searching for admit cards or results.",
+
   "Contact the madarsa office regarding any examination-related issue.",
 ];

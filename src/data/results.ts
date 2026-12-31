@@ -1,37 +1,29 @@
 import type { StudentResult } from "@/types/result";
 
+import {
+  examSessions,
+  examTypes,
+} from "@/data/examinations";
+
 // ==========================================
 // ACADEMIC SESSIONS
 // ==========================================
 
-export const academicSessions = [
-  {
-    id: "2026-27",
-    label: "2026 - 2027 (Demo)",
-  },
-];
+export const academicSessions = examSessions;
 
 // ==========================================
-// EXAMINATIONS
+// EXAMINATION TERMS
+// CENTRAL DATA SOURCE
 // ==========================================
 
-export const examinations = [
-  {
-    id: "annual",
-    title: "Annual Examination",
-  },
-  {
-    id: "half-yearly",
-    title: "Half Yearly Examination",
-  },
-  {
-    id: "monthly",
-    title: "Monthly Examination",
-  },
-];
+export const examinations = examTypes.map((exam) => ({
+  id: exam.id,
+
+  title: exam.label,
+}));
 
 // ==========================================
-// DEMO RESULTS ONLY
+// DEMO STUDENT RESULTS
 // Never store actual student results here.
 // ==========================================
 
@@ -56,37 +48,61 @@ export const studentResults: StudentResult[] = [
     subjects: [
       {
         id: "quran",
+
         subject: "Quran",
+
         maximumMarks: 100,
+
         passingMarks: 33,
+
         obtainedMarks: 92,
       },
+
       {
         id: "tajweed",
+
         subject: "Tajweed",
+
         maximumMarks: 100,
+
         passingMarks: 33,
+
         obtainedMarks: 86,
       },
+
       {
         id: "urdu",
+
         subject: "Urdu",
+
         maximumMarks: 100,
+
         passingMarks: 33,
+
         obtainedMarks: 89,
       },
+
       {
         id: "islamic-studies",
+
         subject: "Islamic Studies",
+
         maximumMarks: 100,
+
         passingMarks: 33,
+
         obtainedMarks: 91,
       },
+
       {
         id: "arabic",
+
         subject: "Arabic",
+
         maximumMarks: 100,
+
         passingMarks: 33,
+
         obtainedMarks: 85,
       },
     ],
