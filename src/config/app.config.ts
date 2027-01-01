@@ -38,7 +38,7 @@ export const appConfig = {
     address:
       process.env.NEXT_PUBLIC_CONTACT_ADDRESS?.trim() ||
       process.env.NEXT_PUBLIC_ADDRESS?.trim() ||
-      "Kunji, Telmcho, Dhanbad, Jharkhand",
+      "Kunji, Telmcho, Dhanbad, Jharkhand - 828305",
 
     whatsapp:
       process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ||
@@ -50,7 +50,7 @@ export const appConfig = {
   },
 
   // ========================================
-  // SOCIAL MEDIA
+  // SOCIAL MEDIA & GOOGLE MAPS
   // ========================================
 
   social: {
@@ -76,11 +76,11 @@ export const appConfig = {
 
     googleMap:
       process.env.NEXT_PUBLIC_GOOGLE_MAP_URL?.trim() ||
-      "https://maps.app.goo.gl/NZ4yEoayMBSY9NNT9",
+      "https://maps.app.goo.gl/pb7KKoTq94s6VwmN7",
 
     googleMapEmbed:
       process.env.NEXT_PUBLIC_GOOGLE_MAP_EMBED_URL?.trim() ||
-      "",
+      "https://maps.google.com/maps?q=P6G8%2BQHC%2C%20Kunji%2C%20Jharkhand&z=17&output=embed",
   },
 
   // ========================================
@@ -131,7 +131,6 @@ export const appConfig = {
       process.env.NEXT_PUBLIC_DEVELOPER_PORTFOLIO_URL?.trim() ||
       "https://personal-portfolio-eight-mocha-27.vercel.app/",
   },
-
 } as const;
 
 export default appConfig;

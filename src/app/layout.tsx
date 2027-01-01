@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import {
-  Inter,
-  Playfair_Display,
-  Noto_Nastaliq_Urdu,
-} from "next/font/google";
+import { Inter, Playfair_Display, Noto_Nastaliq_Urdu } from "next/font/google";
 
 import appConfig from "@/config/app.config";
 
-import {
-  defaultLanguage,
-  getTextDirection,
-} from "@/config/language.config";
+import { defaultLanguage, getTextDirection } from "@/config/language.config";
 
 import AppProvider from "@/providers/AppProvider";
 
@@ -45,7 +38,7 @@ const urdu = Noto_Nastaliq_Urdu({
 // ==========================================
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appConfig.url),
+  metadataBase: new URL(appConfig.url || "http://localhost:3000"),
 
   title: {
     default: appConfig.name,
@@ -58,6 +51,9 @@ export const metadata: Metadata = {
 
   keywords: [
     "Hanfia Razvi Madarsa",
+    "Maktab Hanfia Razwia",
+    "Anjuman Raza e Mustafa",
+    "Kunjee Dhanbad",
     "Islamic Education",
     "Madarsa",
     "Quran Education",
@@ -81,20 +77,23 @@ export const metadata: Metadata = {
 };
 
 // ==========================================
-// ROOT LAYOUT
+// ROOT LAYOUT TYPES
 // ==========================================
 
 interface RootLayoutProps {
   children: ReactNode;
 }
 
-export default function RootLayout({
-  children,
-}: RootLayoutProps) {
+// ==========================================
+// ROOT LAYOUT
+// ==========================================
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang={defaultLanguage}
       dir={getTextDirection(defaultLanguage)}
+      data-scroll-behavior="smooth"
     >
       <body
         className={`
@@ -104,9 +103,7 @@ export default function RootLayout({
           antialiased
         `}
       >
-        <AppProvider>
-          {children}
-        </AppProvider>
+        <AppProvider>{children}</AppProvider>
       </body>
     </html>
   );
