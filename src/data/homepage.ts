@@ -3,7 +3,7 @@
 // ==========================================
 
 export const heroData = {
-  eyebrow: "Welcome to Hanfia Razvi Madarsa",
+eyebrow: "Welcome to Anjuman Raza e Mustafa Kunjee, Dhanbad",
 
   heading: "Faith, Knowledge &",
 

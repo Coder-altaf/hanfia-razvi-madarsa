@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 import {
@@ -8,45 +7,73 @@ import {
   Bell,
   LogIn,
   GraduationCap,
+  ClipboardList,
 } from "lucide-react";
 
 import appConfig from "@/config/app.config";
 
+// ==========================================
+// TOP BAR ACTION LINKS
+// ==========================================
+
+const topBarLinks = [
+  {
+    label: "Notices",
+    href: "/notices",
+    icon: Bell,
+  },
+  {
+    label: "Exams",
+    href: "/examinations",
+    icon: ClipboardList,
+  },
+  {
+    label: "Results",
+    href: "/results",
+    icon: GraduationCap,
+  },
+  {
+    label: "Login",
+    href: "/login",
+    icon: LogIn,
+  },
+];
+
+// ==========================================
+// TOP BAR
+// ==========================================
+
 export default function TopBar() {
   const { contact } = appConfig;
 
-  const phoneNumber =
-    contact.phone.replace(/[^\d+]/g, "");
+  const phoneNumber = contact.phone.replace(/[^\d+]/g, "");
 
   return (
     <div className="w-full bg-primary-dark text-white">
-
-      <div className="
+      <div
+        className="
         mx-auto flex w-full max-w-[1520px]
         min-h-8 flex-wrap items-center
         justify-center gap-x-3 gap-y-1
         px-3 py-1.5
         sm:px-4 lg:justify-between
         xl:px-6
-      ">
-
+      "
+      >
         {/* ==================================
             CONTACT INFORMATION
         ================================== */}
 
-        <div className="
+        <div
+          className="
           hidden min-w-0 flex-1 items-center
           gap-3 text-[11px] lg:flex
-        ">
-
+        "
+        >
           {/* Address */}
 
           <div className="flex min-w-0 items-center gap-1">
-
-            <MapPin
-              size={13}
-              className="shrink-0 text-secondary"
-            />
+            <MapPin size={13} className="shrink-0 text-secondary" />
 
             <span
               className="truncate"
@@ -54,13 +81,13 @@ export default function TopBar() {
             >
               {contact.address || appConfig.name}
             </span>
-
           </div>
 
-          {/* Phone */}
+          {/* ==================================
+              PHONE NUMBER
+          ================================== */}
 
           {contact.phone && phoneNumber && (
-
             <a
               href={`tel:${phoneNumber}`}
               className="
@@ -70,22 +97,17 @@ export default function TopBar() {
                 hover:text-secondary
               "
             >
-
-              <Phone
-                size={13}
-                className="text-secondary"
-              />
+              <Phone size={13} className="shrink-0 text-secondary" />
 
               <span>{contact.phone}</span>
-
             </a>
-
           )}
 
-          {/* Email */}
+          {/* ==================================
+              EMAIL
+          ================================== */}
 
           {contact.email && (
-
             <a
               href={`mailto:${contact.email}`}
               className="
@@ -95,36 +117,30 @@ export default function TopBar() {
                 2xl:flex
               "
             >
+              <Mail size={13} className="shrink-0 text-secondary" />
 
-              <Mail
-                size={13}
-                className="shrink-0 text-secondary"
-              />
-
-              <span
-                className="truncate"
-                title={contact.email}
-              >
+              <span className="truncate" title={contact.email}>
                 {contact.email}
               </span>
-
             </a>
-
           )}
-
         </div>
 
         {/* ==================================
             RIGHT ACTIONS
         ================================== */}
 
-        <div className="
-          flex flex-wrap items-center
-          justify-center gap-x-3 gap-y-1
+        <div
+          className="
+          flex min-w-0 flex-wrap
+          items-center justify-center
+          gap-x-3 gap-y-1
           text-[11px] sm:text-xs
-        ">
-
-          {/* Language Information */}
+        "
+        >
+          {/* ==================================
+              LANGUAGE INFORMATION
+          ================================== */}
 
           <div
             className="
@@ -134,105 +150,88 @@ export default function TopBar() {
             "
             title="Language switching will be available after translation setup"
           >
+            <span className="font-medium text-white">English</span>
 
-            <span className="font-medium text-white">
-              English
-            </span>
+            <span className="text-white/30">|</span>
 
-            <span className="text-white/30">
-              |
-            </span>
+            <span lang="hi">हिन्दी</span>
 
-            <span lang="hi">
-              हिन्दी
-            </span>
-
-            <span className="text-white/30">
-              |
-            </span>
+            <span className="text-white/30">|</span>
 
             <span lang="ur" dir="rtl">
               اردو
             </span>
-
           </div>
 
-          <div className="hidden h-3.5 w-px bg-white/20 sm:block" />
+          {/* Language Divider */}
 
-          {/* Notice Link */}
-
-          <Link
-            href="/notices"
+          <div
+            aria-hidden="true"
             className="
-              flex min-h-6 items-center
-              gap-1 whitespace-nowrap
-              font-medium
-              transition-colors
-              hover:text-secondary
+              hidden h-3.5 w-px
+              bg-white/20 sm:block
+            "
+          />
+
+          {/* ==================================
+              NOTICES, EXAMS, RESULTS & LOGIN
+          ================================== */}
+
+          <nav
+            aria-label="Quick access navigation"
+            className="
+              flex flex-wrap items-center
+              justify-center gap-x-2
+              gap-y-1 sm:gap-x-3
             "
           >
+            {topBarLinks.map((item, index) => {
+              const Icon = item.icon;
 
-            <Bell
-              size={14}
-              className="shrink-0 text-secondary"
-            />
+              return (
+                <div
+                  key={item.href}
+                  className="
+                    flex shrink-0
+                    items-center gap-2
+                    sm:gap-3
+                  "
+                >
+                  {/* Divider */}
 
-            Notices
+                  {index > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="
+                        h-3.5 w-px
+                        bg-white/20
+                      "
+                    />
+                  )}
 
-          </Link>
+                  {/* Navigation Link */}
 
-          <div className="h-3.5 w-px bg-white/20" />
+                  <Link
+                    href={item.href}
+                    className="
+                      flex min-h-7 items-center
+                      gap-1 whitespace-nowrap
+                      font-medium
+                      transition-colors
+                      hover:text-secondary
+                      focus-visible:text-secondary
+                    "
+                  >
+                    <Icon size={15} className="shrink-0 text-secondary" />
 
-          {/* Results Link */}
-
-          <Link
-            href="/results"
-            className="
-              flex min-h-6 items-center
-              gap-1 whitespace-nowrap
-              font-medium
-              transition-colors
-              hover:text-secondary
-            "
-          >
-
-            <GraduationCap
-              size={15}
-              className="shrink-0 text-secondary"
-            />
-
-            Results
-
-          </Link>
-
-          <div className="h-3.5 w-px bg-white/20" />
-
-          {/* Login Link */}
-
-          <Link
-            href="/login"
-            className="
-              flex min-h-6 items-center
-              gap-1 whitespace-nowrap
-              font-medium
-              transition-colors
-              hover:text-secondary
-            "
-          >
-
-            <LogIn
-              size={14}
-              className="shrink-0 text-secondary"
-            />
-
-            Login
-
-          </Link>
-
+                    <span>{item.label}</span>
+                  </Link>
+                </div>
+              );
+            })}
+          </nav>
         </div>
-
       </div>
-
     </div>
   );
 }

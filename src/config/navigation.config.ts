@@ -14,6 +14,8 @@ export interface NavigationItem {
 // ==========================================
 
 export const publicNavigation: NavigationItem[] = [
+  // HOME
+
   {
     label: "Home",
     href: "/",
@@ -37,15 +39,23 @@ export const publicNavigation: NavigationItem[] = [
         label: "Founder",
         href: "/about/founder",
       },
-      {
-        label: "Management Committee",
-        href: "/about/management",
-      },
-      {
-        label: "Teachers & Staff",
-        href: "/about/teachers",
-      },
     ],
+  },
+
+  // MANAGEMENT COMMITTEE
+
+  {
+    label: "Committee",
+    href: "/about/management",
+    icon: "Users",
+  },
+
+  // TEACHERS & STAFF
+
+  {
+    label: "Teachers",
+    href: "/about/teachers",
+    icon: "GraduationCap",
   },
 
   // EDUCATION
@@ -80,36 +90,6 @@ export const publicNavigation: NavigationItem[] = [
       {
         label: "Admission Enquiry",
         href: "/admissions/enquiry",
-      },
-    ],
-  },
-
-  // EXAMINATIONS
-
-  {
-    label: "Exams",
-    href: "/examinations",
-    icon: "ClipboardList",
-    children: [
-      {
-        label: "Examination Overview",
-        href: "/examinations",
-      },
-      {
-        label: "Exam Schedule",
-        href: "/examinations/schedule",
-      },
-      {
-        label: "Download Admit Card",
-        href: "/examinations/admit-card",
-      },
-      {
-        label: "Examination Results",
-        href: "/results",
-      },
-      {
-        label: "Exam Guidelines",
-        href: "/examinations/guidelines",
       },
     ],
   },
@@ -201,11 +181,38 @@ export const publicNavigation: NavigationItem[] = [
     icon: "HeartHandshake",
   },
 
-  // CONTACT
+  // CONTACT US
 
   {
     label: "Contact Us",
     href: "/contact",
+  },
+];
+
+// ==========================================
+// TOP BAR NAVIGATION
+// ==========================================
+
+export const topBarNavigation: NavigationItem[] = [
+  {
+    label: "Notices",
+    href: "/notices",
+    icon: "Bell",
+  },
+  {
+    label: "Exams",
+    href: "/examinations",
+    icon: "ClipboardList",
+  },
+  {
+    label: "Results",
+    href: "/results",
+    icon: "GraduationCap",
+  },
+  {
+    label: "Login",
+    href: "/login",
+    icon: "LogIn",
   },
 ];
 
